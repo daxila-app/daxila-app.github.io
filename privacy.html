@@ -109,7 +109,7 @@
     <main>
       <header><img src="icon.png" alt="" /><a href="./">Daxila</a></header>
       <h1>Daxila privacy policy</h1>
-      <p class="meta">Last updated: December 8, 2026</p>
+      <p class="meta">Last updated: December 13, 2026</p>
       <p>
         Daxila is a spending tracker that keeps your money data on your iPhone. This policy explains what that means.
       </p>
@@ -122,7 +122,11 @@
         <li>There is no Daxila account and no sign-in.</li>
         <li>Daxila has no servers. Your data is never uploaded, sold or shared.</li>
         <li>Daxila doesn't connect to your bank.</li>
-        <li>Daxila has no ads, analytics or tracking.</li>
+        <li>Daxila has no ads and no tracking.</li>
+        <li>
+          Daxila can send an anonymous crash report if the app crashes, and anonymous counts of which features are used
+          (see below). You can turn either off.
+        </li>
       </ul>
       <h2>Permissions Daxila may ask for</h2>
       <p>Each one is optional, and the app works without it. You can change them anytime in the Settings app.</p>
@@ -145,6 +149,68 @@
       <p>
         On iPhones with Apple Intelligence, Ask Daxila answers questions about your budget using Apple's on-device
         model. Your question and a summary of your budget are processed on your iPhone. They aren't sent to Daxila.
+      </p>
+      <h2>Crash reports</h2>
+      <p>
+        If Daxila crashes, it sends a crash report to Sentry (sentry.io), a service that collects app crashes, so the
+        problem can be found and fixed. A report says where in the app the crash happened, plus the app version, the
+        iPhone model and the iOS version.
+      </p>
+      <p>
+        Before a report leaves your iPhone, Daxila removes numbers and quoted text from it. Reports never include your
+        amounts, wallet or category names, notes, places, your name or your device's name, and they aren't linked to
+        you. Crash reports are on by default. Turn them off anytime in Daxila › Settings › Privacy › Share crash
+        reports.
+      </p>
+      <h2>Usage counts</h2>
+      <p>
+        To learn which features people use, Daxila sends anonymous counts to TelemetryDeck (telemetrydeck.com), a
+        privacy-focused analytics service. Each count is the name of something you did, such as "entry added", "backup
+        made" or "language changed", with a few fixed details: the kind of entry (expense, income, move…), the setting
+        and its new value (for example "dark"), and the app version, iOS version and app language.
+      </p>
+      <p>
+        Counts never include your amounts, categories, currencies, notes, places, wallet names or your name. Instead of
+        anything about you, they carry a random number made on your iPhone, which TelemetryDeck scrambles again when it
+        arrives. Usage counts are on by default. Turn them off anytime in Daxila › Settings › Privacy › Share usage
+        counts.
+      </p>
+      <h2>Daxila's settings file</h2>
+      <p>
+        When you open Daxila, at most twice a day, it downloads a small settings file from Daxila's website
+        (daxila-app.github.io, hosted by GitHub). It holds suggested exchange rates, the oldest app version that's still
+        safe to use, and sometimes a short notice. This is only a download: nothing about you or your data is sent,
+        apart from what any web request includes, such as your IP address, which GitHub handles under its own privacy
+        policy.
+      </p>
+      <h2>Locked backups</h2>
+      <p>
+        With Daxila Plus you can lock automatic backups with a passphrase. The backup is locked on your phone (AES-256
+        encryption, with a key made from your passphrase) before it's saved to iCloud Drive, so neither Apple nor Daxila
+        can open it. Your passphrase is kept only in your phone's Keychain, on this phone; it isn't in the backup or
+        sent anywhere. If you forget it, locked backups can't be recovered.
+      </p>
+      <h2>iCloud sync</h2>
+      <p>
+        With Daxila Plus you can turn on iCloud sync, which keeps the same data on every iPhone signed in to your Apple
+        Account. Your entries, wallets, buckets, categories, repeating bills, debts, assets, events and budgets, and a
+        few settings (your name, main currency, saving goal and exchange rates), are saved in your own private iCloud
+        database. Each record is encrypted by Apple with keys tied to your Apple Account, so neither Apple's staff nor
+        Daxila can read it. Receipt photos and the places where you spend stay on the phone that recorded them. Turning
+        sync off leaves your data on each iPhone; to remove the iCloud copy, go to the Settings app › your name › iCloud
+        › Manage Storage › Daxila.
+      </p>
+      <h2>Daxila Plus</h2>
+      <p>
+        Daxila Plus is a one-time purchase made through Apple. Apple handles the payment; Daxila never sees your card or
+        Apple Account details. To check whether Plus is yours, Daxila asks the App Store on your phone, which answers
+        from your purchase history. Nothing about the purchase is sent to Daxila.
+      </p>
+      <h2>App updates</h2>
+      <p>
+        When you open Daxila, it checks Expo's update service (expo.dev) for a small fix to the app and downloads it if
+        there is one. The check sends the app's version and build details, like any download. It doesn't send your
+        entries or anything you've typed. Bigger updates still come from the App Store.
       </p>
       <h2>Exports</h2>
       <p>
