@@ -440,6 +440,26 @@
     .progress, .receipt::after { display: none; }
     .why .w { color: var(--ink); transition: none; }
   }
+
+  /* Language switch (the whole page swaps to Arabic in place, on the same URL) */
+  .lang-btn { border: 0; cursor: pointer; border-radius: 99px; padding: 8px 11px; font: 500 14px var(--font); background: var(--paper); color: var(--ink); }
+  @media (min-width: 768px) { .lang-btn { padding: 9px 14px; font-size: 15px; } }
+  .lang-btn:hover { background: var(--sky); }
+  [dir="rtl"] .progress { transform-origin: 100% 50%; }
+  [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] .why p { letter-spacing: 0; }
+  [dir="rtl"] h1 { line-height: 1.25; }
+  [dir="rtl"] h2 { line-height: 1.3; }
+  [dir="rtl"] .why p { line-height: 1.35; }
+  @media (min-width: 768px) {
+    [dir="rtl"] .fbox .c1 { right: auto; left: 170px; }
+    [dir="rtl"] .fbox .c2 { right: auto; left: 30px; }
+    [dir="rtl"] .fbox .c3 { right: auto; left: 95px; }
+  }
+  @media (min-width: 1100px) {
+    [dir="rtl"] .fbox .c1 { left: 210px; }
+    [dir="rtl"] .fbox .c2 { left: 40px; }
+    [dir="rtl"] .fbox .c3 { left: 120px; }
+  }
 </style>
 </head>
 <body>
@@ -449,6 +469,7 @@
   <nav id="sections" aria-label="Sections">
     <a href="#how">How it works</a><a href="#features">Features</a><a href="#private">Privacy</a><a href="#plans">Plus</a><a href="#faq">Help</a>
   </nav>
+  <button class="lang-btn" type="button" id="lang" lang="ar">العربية</button>
   <a class="pill blue" href="#get">Get Daxila</a>
   <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sections"><span></span></button>
 </header>
@@ -691,13 +712,16 @@
 <script>
   // The statement fills in word by word as it scrolls up the screen.
   const why = document.getElementById('why');
-  const highlight = ['three', 'taps'];
-  why.innerHTML = why.textContent
-    .split(' ')
-    .map((w) => `<span class="w${highlight.some((h) => w.toLowerCase().startsWith(h)) ? ' hl' : ''}">${w}</span>`)
-    .join(' ');
-  const words = [...why.querySelectorAll('.w')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let words = [];
+  function setWhy(text, highlight) {
+    why.innerHTML = text
+      .split(' ')
+      .map((w) => `<span class="w${highlight.some((h) => w.toLowerCase().startsWith(h)) ? ' hl' : ''}">${w}</span>`)
+      .join(' ');
+    words = [...why.querySelectorAll('.w')];
+  }
+  setWhy(why.textContent, ['three', 'taps']);
   function fill() {
     const r = why.getBoundingClientRect();
     const start = innerHeight * 0.85, end = innerHeight * 0.35;
@@ -745,7 +769,7 @@
 
   // A little "logged" bubble pops beside the phone now and then.
   const ping = document.getElementById('ping');
-  const pings = [['☕️', 'Coffee logged', 'IQD 4,500'], ['🚕', 'Taxi logged', 'IQD 6,000'], ['🛒', 'Groceries logged', 'IQD 23,500'], ['🍜', 'Lunch logged', 'IQD 9,000']];
+  let pings = [['☕️', 'Coffee logged', 'IQD 4,500'], ['🚕', 'Taxi logged', 'IQD 6,000'], ['🛒', 'Groceries logged', 'IQD 23,500'], ['🍜', 'Lunch logged', 'IQD 9,000']];
   let pi = 0;
   function showPing() {
     const [e, t, a] = pings[pi++ % pings.length];
@@ -813,6 +837,209 @@
     }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
     targets.forEach((el) => io.observe(el));
   }
+</script>
+<script>
+  // Arabic on the same page: every text swaps in place and the layout turns right to left. The choice is
+  // remembered; on a first visit, browsers set to Arabic get Arabic.
+  const AR = {
+"Daxila": "دخيلة",
+"How it works": "كيف تعمل",
+"Features": "الميزات",
+"Privacy": "الخصوصية",
+"Plus": "بلس",
+"Help": "المساعدة",
+"Get Daxila": "احصل على دخيلة",
+"Coming soon to iPhone": "قريبًا على الآيفون",
+"Know what’s safe to spend, every day.": "اعرف ما يمكنك صرفه بأمان، كل يوم.",
+"Log a spend in three taps. Daxila sets aside your bills and savings, then shows what’s left for today, in cash or card, dinars or dollars.": "سجّل مصروفك بثلاث لمسات. تخصّص دخيلة فواتيرك ومدخراتك، ثم تعرض ما تبقّى لك اليوم، نقدًا أو بالبطاقة، بالدينار أو بالدولار.",
+"Coming soon on the": "قريبًا على",
+"See how it works": "شاهد كيف تعمل",
+"No account or bank login": "بلا حساب ولا ربط بنكي",
+"Your data stays on your iPhone and in your iCloud": "بياناتك تبقى على جهازك وفي iCloud الخاص بك",
+"English, Arabic and Kurdish": "العربية والكوردية والإنجليزية",
+"Free, with every Plus feature free in version 1": "مجاني، وكل ميزات بلس مجانية في الإصدار الأول",
+"Coffee logged": "سُجّلت القهوة",
+"From “where did it go?” to knowing, in three steps": "من «أين ذهب المال؟» إلى المعرفة، في ثلاث خطوات",
+"No bank to connect and nothing to set up first. Most people are logging within a minute.": "لا بنك لتربطه ولا شيء لتجهّزه أولًا. يبدأ معظم الناس بالتسجيل خلال دقيقة.",
+"Step 1 of 3": "الخطوة 1 من 3",
+"Step 2 of 3": "الخطوة 2 من 3",
+"Step 3 of 3": "الخطوة 3 من 3",
+"Add your wallets": "أضف محافظك",
+"Cash, your salary card, savings or dollars. Each keeps its own balance, in its own currency.": "النقد، وبطاقة الراتب، والمدخرات أو الدولار. لكل محفظة رصيدها الخاص، بعملتها الخاصة.",
+"Cash": "نقد",
+"Salary card": "بطاقة الراتب",
+"Dollars": "دولارات",
+"Log as you go": "سجّل أولًا بأول",
+"Type the amount and tap the category Daxila already guessed from the time and place.": "اكتب المبلغ واضغط الفئة التي خمّنتها دخيلة من الوقت والمكان.",
+"New entry": "قيد جديد",
+"Coffee": "قهوة",
+"Logged": "سُجّل",
+"See what’s safe today": "اعرف ما هو آمن اليوم",
+"Bills before payday and your saving goal are set aside. What’s left becomes one number for today.": "تُخصَّص الفواتير المستحقة قبل الراتب وهدف ادخارك، وما يتبقّى يصبح رقمًا واحدًا لليوم.",
+"Safe to spend": "المتاح للصرف",
+"a day, 12 days until payday": "يوميًا، 12 يومًا حتى الراتب",
+"Everything your spending needs, nothing it doesn’t": "كل ما يحتاجه مصروفك، ولا شيء زائد",
+"Made for how money moves here: cash and cards, dinars and dollars, the generator bill and payday.": "مصمَّمة لطريقة تحرّك المال هنا: نقد وبطاقات، دينار ودولار، فاتورة المولّدة والراتب.",
+"Eating out": "أكل في الخارج",
+"Log": "سجّل",
+"Log without opening the app": "سجّل دون فتح التطبيق",
+"A keypad in the Dynamic Island and on the Lock Screen. Or tell Siri: “Log spending in Daxila.”": "لوحة أرقام في الجزيرة الديناميكية وعلى شاشة القفل. أو قل لـ Siri: «سجّل مصروفًا في دخيلة».",
+"Bread": "خبز",
+"Tomatoes": "طماطم",
+"Rice 5kg": "رز 5 كغم",
+"Total": "المجموع",
+"🛒 Groceries · IQD 23,500": "🛒 بقالة · IQD 23,500",
+"Scan a receipt": "امسح الوصل",
+"Point the camera at it and the amount and shop fill in.": "وجّه الكاميرا إليه فيُملأ المبلغ واسم المتجر.",
+"Leaving the café?": "تغادر المقهى؟",
+"Log what you spent while it’s fresh.": "سجّل ما صرفته وهو ما زال في ذهنك.",
+"Reminders that know you": "تذكيرات تعرفك",
+"At lunch, in the evening, or as you leave a usual spot. Skipped if you already logged.": "وقت الغداء، أو في المساء، أو عند مغادرة مكان معتاد. وتُتخطّى إن كنت قد سجّلت.",
+"🏠 Rent": "🏠 الإيجار",
+"Every month on the 1st": "كل شهر في اليوم 1",
+"⚡️ Generator": "⚡️ المولّدة",
+"Needs your amount": "تحتاج إلى المبلغ",
+"💼 Salary": "💼 الراتب",
+"Payday on the 25th": "الراتب في يوم 25",
+"Bills on autopilot": "فواتير تُسجَّل وحدها",
+"Add them once. Daxila logs them on schedule and asks when the amount changes.": "أضفها مرة واحدة. تسجّلها دخيلة في موعدها وتسألك عندما يتغيّر المبلغ.",
+"Lent to Omar": "أقرضت عمر",
+"Borrowed from Sara": "استلفت من سارة",
+"Lent and borrowed": "الديون لك وعليك",
+"Money between you and family or friends, with dates to pay back and a gentle reminder.": "المال بينك وبين العائلة أو الأصدقاء، مع مواعيد للسداد وتذكير لطيف.",
+"🍜 Eating out": "🍜 أكل في الخارج",
+"IQD 140,000 of 200,000": "IQD 140,000 من 200,000",
+"🛒 Groceries": "🛒 بقالة",
+"IQD 310,000 of 300,000": "IQD 310,000 من 300,000",
+"Over": "تجاوز",
+"✈️ Trip to Erbil": "✈️ رحلة إلى أربيل",
+"Saving IQD 50,000 a month": "ادخار IQD 50,000 شهريًا",
+"3 of 6": "3 من 6",
+"Budgets and a saving goal": "ميزانيات وهدف ادخار",
+"A monthly limit for any category, and a goal with what to put aside each month.": "حدّ شهري لأي فئة، وهدف مع ما تدّخره كل شهر.",
+"How am I doing this month?": "كيف حالي هذا الشهر؟",
+"You’ve spent IQD 812,000, about 9% less than last month. Eating out is your biggest category.": "صرفت IQD 812,000، أقل بنحو 9% من الشهر الماضي. الأكل في الخارج هو أكبر فئاتك.",
+"Ask Daxila": "اسأل دخيلة",
+"On iPhones with Apple Intelligence, ask about your spending and get answers worked out on your iPhone.": "على أجهزة الآيفون التي تدعم Apple Intelligence، اسأل عن مصروفك واحصل على إجابات تُحسب على جهازك.",
+"In English, Arabic and Kurdish": "بالعربية والكوردية والإنجليزية",
+"Every screen in all three, right to left where it should be, with Arabic-Indic digits if you prefer them.": "كل شاشة باللغات الثلاث، من اليمين إلى اليسار حيث يجب، مع الأرقام العربية الهندية إن كنت تفضّلها.",
+"Swipe to see each language": "اسحب لرؤية كل لغة",
+"Your money stays in your pocket": "مالك يبقى في جيبك",
+"Daxila keeps your numbers on your iPhone and, if you choose, in your own iCloud. There’s no Daxila server holding them and nothing to sign in to, and it works without the internet.": "تحفظ دخيلة أرقامك على جهازك، وفي iCloud الخاص بك إن اخترت ذلك. لا يوجد خادم لدخيلة يحتفظ بها ولا شيء لتسجّل الدخول إليه، وهي تعمل دون إنترنت.",
+"No account, no bank login": "بلا حساب، وبلا ربط بنكي",
+"Open it and start. Nothing is pulled from your bank.": "افتحها وابدأ. لا يُسحب أي شيء من بنكك.",
+"No ads, nothing sold": "بلا إعلانات، ولا يُباع شيء",
+"No tracking across apps, ever.": "لا تتبّع عبر التطبيقات، أبدًا.",
+"Backups in your own iCloud": "نسخ احتياطية في iCloud الخاص بك",
+"Automatic, once a week, in your iCloud Drive. With Plus, locked with a passphrase only you know.": "تلقائية، مرة كل أسبوع، في iCloud Drive الخاص بك. ومع بلس، مقفلة بعبارة مرور لا يعرفها غيرك.",
+"Take it with you": "خذها معك",
+"Export to Excel, CSV or PDF whenever you like.": "صدّر إلى Excel أو CSV أو PDF متى شئت.",
+"Free, and Plus is free too for now": "مجاني، وبلس مجانية أيضًا حاليًا",
+"Everything you need day to day is free, for good. Plus adds deeper planning, iCloud sync and shared wallets, and in this first version every Plus feature is free as well.": "كل ما تحتاجه يوميًا مجاني وإلى الأبد. تضيف بلس تخطيطًا أعمق، ومزامنة iCloud، والمحافظ المشتركة، وفي هذا الإصدار الأول كل ميزات بلس مجانية أيضًا.",
+"Free": "مجاني",
+"forever": "للأبد",
+"free in version 1": "مجانية في الإصدار 1",
+"Logging, wallets, currencies and categories": "التسجيل، والمحافظ، والعملات، والفئات",
+"Safe to spend, budgets and saving goal": "المتاح للصرف، والميزانيات، وهدف الادخار",
+"Dynamic Island, Siri, receipts and reminders": "الجزيرة الديناميكية، وSiri، والوصولات، والتذكيرات",
+"Backups and export": "النسخ الاحتياطي والتصدير",
+"Plan this month": "خطط لهذا الشهر",
+"Income, bills and saving, then what’s free to spend": "الدخل والفواتير والادخار، ثم ما يمكنك صرفه",
+"Payoff plan": "خطة السداد",
+"When you’ll be debt-free; each month’s payment set aside": "متى تتخلص من الديون، مع تخصيص قسط كل شهر",
+"Events": "المناسبات",
+"A wedding, trip or Eid with its own budget": "عرس أو رحلة أو عيد بميزانية خاصة",
+"Zakat": "الزكاة",
+"An estimate from savings, gold and money owed to you": "تقدير من المدخرات والذهب والديون التي لك",
+"Passphrase backups": "نسخ احتياطية بعبارة مرور",
+"iCloud backups only you can open": "نسخ في iCloud لا يفتحها غيرك",
+"iCloud sync": "مزامنة iCloud",
+"The same wallets and entries on all your iPhones": "المحافظ والقيود نفسها على كل أجهزة الآيفون",
+"Shared wallets": "محافظ مشتركة",
+"One wallet you and your partner both add to": "محفظة واحدة تضيف إليها أنت وشريكك",
+"Plus goes on sale in a later update, as one payment with no subscription. Until then, everything above is yours for free.": "ستُطرح بلس للبيع في تحديث لاحق، بدفعة واحدة دون اشتراك. وحتى ذلك الحين، كل ما سبق مجاني لك.",
+"Questions": "أسئلة",
+"Is Daxila free?": "هل دخيلة مجانية؟",
+"Yes. Logging, wallets, budgets, safe to spend, reminders, backups and export are free, for good. In this first version, every Daxila Plus feature is free too.": "نعم. التسجيل، والمحافظ، والميزانيات، والمتاح للصرف، والتذكيرات، والنسخ الاحتياطي، والتصدير مجانية وإلى الأبد. وفي هذا الإصدار الأول، كل ميزات دخيلة بلس مجانية أيضًا.",
+"What’s the difference with Plus?": "ما الذي تضيفه بلس؟",
+"Plus adds Plan this month, the Payoff plan, Events, Zakat, passphrase-locked backups, iCloud sync and shared wallets. They’re all free in this first version. When Plus goes on sale, it will be one payment, with no subscription.": "تضيف بلس: خطط لهذا الشهر، وخطة السداد، والمناسبات، والزكاة، والنسخ الاحتياطية المقفلة بعبارة مرور، ومزامنة iCloud، والمحافظ المشتركة. وكلها مجانية في هذا الإصدار الأول. وعندما تُطرح للبيع، ستكون بدفعة واحدة دون اشتراك.",
+"Where is my data kept?": "أين تُحفظ بياناتي؟",
+"On your iPhone. Automatic backups go to your own iCloud Drive once a week, and if you turn on iCloud sync or share a wallet, that data is kept in your own iCloud too. Daxila has no server that holds your money data.": "على جهاز الآيفون. تذهب النسخ الاحتياطية التلقائية إلى iCloud Drive الخاص بك مرة كل أسبوع، وإذا فعّلت مزامنة iCloud أو شاركت محفظة، تُحفظ تلك البيانات في iCloud الخاص بك أيضًا. ليس لدخيلة خادم يحتفظ ببياناتك المالية.",
+"Does it connect to my bank?": "هل ترتبط ببنكي؟",
+"No. You log what you spend, which takes three taps, and nothing is read from your bank. That keeps your banking details out of it entirely.": "لا. أنت تسجّل ما تصرفه بثلاث لمسات، ولا يُقرأ أي شيء من بنكك. وهكذا تبقى بياناتك المصرفية بعيدة تمامًا.",
+"Can I move to a new iPhone?": "هل يمكنني الانتقال إلى آيفون جديد؟",
+"Turn on iCloud sync and your wallets and entries appear on the new iPhone. Or choose “Restore from a backup” when you first open Daxila there, and pick your latest backup from iCloud Drive.": "فعّل مزامنة iCloud فتظهر محافظك وقيودك على الآيفون الجديد. أو اختر «استعد من نسخة احتياطية» عند فتح دخيلة أول مرة هناك، واختر أحدث نسخة من iCloud Drive.",
+"How do I get help?": "كيف أحصل على المساعدة؟",
+"See the": "راجع",
+"support page": "صفحة الدعم",
+"for common questions, or email": "للأسئلة الشائعة، أو راسلنا على",
+". We read every message.": ". نقرأ كل رسالة.",
+"Start with today’s coffee": "ابدأ بقهوة اليوم",
+"Daxila is coming to the App Store. Free for iPhone, in English, Arabic and Kurdish.": "دخيلة قادمة إلى App Store. مجانية للآيفون، بالعربية والكوردية والإنجليزية.",
+"Tell me when it’s out": "أخبرني عند صدورها",
+"© 2026 Daxila": "© 2026 دخيلة",
+"Support": "الدعم",
+"Privacy policy": "سياسة الخصوصية",
+"Contact": "تواصل معنا",
+"Coming soon on the App Store": "قريبًا على App Store",
+"Daxila in Arabic": "دخيلة بالعربية",
+"Daxila in English": "دخيلة بالإنجليزية",
+"Daxila in Kurdish": "دخيلة بالكوردية",
+"Free and Plus compared": "مقارنة بين المجاني وبلس",
+"Included": "مشمول",
+"Not included": "غير مشمول",
+"Sections": "الأقسام"
+};
+  const PAGE = {
+    en: { title: document.title, description: document.querySelector('meta[name=description]').content,
+          why: why.textContent, highlight: ['three', 'taps'], pings },
+    ar: { title: 'دخيلة · تتبّع مصاريفك على الآيفون، بالعربية والكوردية والإنجليزية',
+          description: 'سجّل ما تصرفه بثلاث لمسات واعرف دائمًا ما يمكنك صرفه بأمان حتى الراتب. بلا حساب ولا ربط بنكي، وبياناتك تبقى على جهازك.',
+          why: 'معظم هموم المال لا تتعلق بكمية ما لديك، بل بعدم معرفة أين ذهب. دخيلة تخبرك، بثلاث لمسات في اليوم.',
+          highlight: ['بثلاث', 'لمسات'],
+          pings: [['☕️', 'سُجّلت القهوة', 'IQD 4,500'], ['🚕', 'سُجّل التاكسي', 'IQD 6,000'], ['🛒', 'سُجّلت البقالة', 'IQD 23,500'], ['🍜', 'سُجّل الغداء', 'IQD 9,000']] },
+  };
+  const PAGES = { 'support.html': 'support-ar.html', 'privacy.html': 'privacy-ar.html' };
+
+  // Remember every English text and label once, so switching back restores it exactly.
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n; (n = walker.nextNode()); ) {
+    const key = n.nodeValue.trim();
+    if (key in AR && !why.contains(n) && !n.parentElement.closest('script, figcaption')) texts.push([n, n.nodeValue]);
+  }
+  const labels = [...document.querySelectorAll('[aria-label], img[alt]')]
+    .flatMap((el) => ['aria-label', 'alt'].filter((a) => el.getAttribute(a) in AR).map((a) => [el, a, el.getAttribute(a)]));
+  const links = [...document.querySelectorAll('a[href]')].filter((a) => a.getAttribute('href') in PAGES);
+  const heroPhone = document.querySelector('.hero .phone');
+  const langBtn = document.getElementById('lang');
+
+  function setLanguage(lang) {
+    const ar = lang === 'ar', page = PAGE[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = ar ? 'rtl' : 'ltr';
+    document.title = page.title;
+    document.querySelector('meta[name=description]').content = page.description;
+    texts.forEach(([n, en]) => { const key = en.trim(); n.nodeValue = ar ? en.replace(key, AR[key]) : en; });
+    labels.forEach(([el, a, en]) => el.setAttribute(a, ar ? AR[en] : en));
+    links.forEach((a) => { const en = a.dataset.en || (a.dataset.en = a.getAttribute('href')); a.setAttribute('href', ar ? PAGES[en] : en); });
+    heroPhone.src = `img/${lang}-1-home.jpg`;
+    setWhy(page.why, page.highlight);
+    fill();
+    pings = page.pings;
+    langBtn.textContent = ar ? 'English' : 'العربية';
+    langBtn.lang = ar ? 'en' : 'ar';
+    langBtn.setAttribute('aria-label', ar ? 'View in English' : 'عرض بالعربية');
+  }
+
+  let lang = localStorage.getItem('daxila-lang')
+    || ((navigator.languages || [navigator.language]).some((l) => /^ar\b/i.test(l)) ? 'ar' : 'en');
+  if (lang === 'ar') setLanguage('ar');
+  langBtn.addEventListener('click', () => {
+    lang = lang === 'ar' ? 'en' : 'ar';
+    localStorage.setItem('daxila-lang', lang);
+    setLanguage(lang);
+  });
 </script>
 </body>
 </html>
