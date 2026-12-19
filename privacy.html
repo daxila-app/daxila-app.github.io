@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,6 +7,8 @@
 <meta name="description" content="Daxila keeps your money data on your iPhone. No account, no servers, no tracking.">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
+<link rel="alternate" hreflang="en" href="privacy.html">
+<link rel="alternate" hreflang="ar" href="privacy-ar.html">
 <style>
   :root { --ink:#1F1F1F; --soft:#6B7280; --line:#E5E7EB; --paper:#F7F8FA; --card:#FFFFFF; --link:#1F63D6; }
   @media (prefers-color-scheme: dark) {
@@ -19,20 +21,24 @@
   header { display:flex; align-items:center; gap:14px; margin-bottom: 32px; }
   header img { width:56px; height:56px; border-radius:13px; }
   header a { color:inherit; text-decoration:none; font-weight:700; font-size:22px; }
+  .langs { margin-inline-start:auto; display:flex; gap:4px; padding:4px; border-radius:999px;
+    background:var(--card); border:1px solid var(--line); }
+  .langs a { font-size:15px; font-weight:600; padding:5px 14px; border-radius:999px; color:var(--soft); margin:0; }
+  .langs a[aria-current] { background:var(--link); color:#fff; }
   h1 { font-size: 32px; line-height:1.2; margin: 0 0 8px; letter-spacing:-0.01em; }
   h2 { font-size: 20px; margin: 36px 0 8px; }
   p, li { max-width: 65ch; }
-  ul { padding-left: 22px; }
+  ul { padding-inline-start: 22px; }
   li { margin: 6px 0; }
   a { color: var(--link); }
   .meta { color: var(--soft); margin-top:0; }
   footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; }
-  footer a { margin-right: 18px; }
+  footer a { margin-inline-end: 18px; }
 </style>
 </head>
 <body>
 <main>
-<header><img src="icon.png" alt=""><a href="./">Daxila</a></header>
+<header><img src="icon.png" alt=""><a href="./">Daxila</a><nav class="langs"><a href="privacy.html" lang="en" aria-current="page">English</a><a href="privacy-ar.html" lang="ar">العربية</a></nav></header>
 <h1>Daxila privacy policy</h1>
 <p class="meta">Last updated: December 19, 2026</p>
 <p>Daxila is a spending tracker that keeps your money data on your iPhone and, if you choose, in your own iCloud. This policy explains what that means.</p>

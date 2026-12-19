@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,15 +19,19 @@
   header { display:flex; align-items:center; gap:14px; margin-bottom: 32px; }
   header img { width:56px; height:56px; border-radius:13px; }
   header a { color:inherit; text-decoration:none; font-weight:700; font-size:22px; }
+  .langs { margin-inline-start:auto; display:flex; gap:4px; padding:4px; border-radius:999px;
+    background:var(--card); border:1px solid var(--line); }
+  .langs a { font-size:15px; font-weight:600; padding:5px 14px; border-radius:999px; color:var(--soft); margin:0; }
+  .langs a[aria-current] { background:var(--link); color:#fff; }
   h1 { font-size: 32px; line-height:1.2; margin: 0 0 8px; letter-spacing:-0.01em; }
   h2 { font-size: 20px; margin: 36px 0 8px; }
   p, li { max-width: 65ch; }
-  ul { padding-left: 22px; }
+  ul { padding-inline-start: 22px; }
   li { margin: 6px 0; }
   a { color: var(--link); }
   .meta { color: var(--soft); margin-top:0; }
   footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; }
-  footer a { margin-right: 18px; }
+  footer a { margin-inline-end: 18px; }
 </style>
 </head>
 <body>
